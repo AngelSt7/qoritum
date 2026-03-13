@@ -1,0 +1,1 @@
+export { default as SolutionProcess } from "./SolutionProcess.astro";

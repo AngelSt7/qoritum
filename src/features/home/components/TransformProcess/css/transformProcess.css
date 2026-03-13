@@ -1,0 +1,22 @@
+  .pt-card {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .pt-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .pt-card-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    border-radius: 0 2px 0 0;
+    transition: width 0.5s ease 0.3s;
+  }
+  .pt-card.visible .pt-card-bar { width: 40%; }
+  .pt-prog-dot  { transition: background 0.4s, border-color 0.4s, transform 0.4s; }
+  .pt-prog-line { transition: background 0.4s; }
+  .pt-prog-item.active .pt-prog-dot  { background: #f5a623; border-color: #f5a623; transform: scale(1.3); }
+  .pt-prog-item.active .pt-prog-line { background: rgba(245,166,35,0.4); }

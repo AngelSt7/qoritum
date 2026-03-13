@@ -1,0 +1,19 @@
+.sp-item {
+opacity: 0;
+transform: translateX(-48px);
+transition: opacity 0.55s ease, transform 0.55s ease;
+transition-delay: var(--delay);
+}
+.sp-item.visible {
+opacity: 1;
+transform: translateX(0);
+}
+.sp-img {
+transition: opacity 0.5s ease;
+}
+.sp-img.hidden-img {
+opacity: 0;
+}
+@media (max-width: 768px) {
+.sp-right { order: -1; }
+}

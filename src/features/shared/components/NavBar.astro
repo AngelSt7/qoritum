@@ -1,0 +1,79 @@
+---
+import MobileMenu from "./MobileMenu.astro";
+import { Image } from "astro:assets";
+import mainLogo from "@images/main-logo.webp";
+import { socialNetworks } from "../constants";
+
+const navItems = [
+  { name: "Inicio", href: "/" },
+  { name: "Servicios", href: "/#servicios-carrousel" },
+  { name: "Proceso", href: "/#proceso-transformacion" },
+  { name: "Contacto", href: "/#contacto" },
+  { name: "Novedades", href: "/novedades", external: true },
+];
+---
+
+<nav
+  id="navbar"
+  class="fixed top-0 w-full z-9999 transition-all duration-300 bg-transparent"
+>
+  <div
+    class="max-w-7xl mx-auto flex items-center justify-between p-6 max-sm:px-5 max-sm:py-4"
+  >
+    <a href="/" class="flex items-center gap-2 group">
+      <Image
+        src={mainLogo}
+        alt="Logo Qoritum"
+        priority
+        class="h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+        loading="eager"
+      />
+    </a>
+
+    <div class="flex items-center gap-8">
+      <div class="hidden lg:flex gap-8">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : "_self"}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              class="font-heading text-lg font-medium text-zinc-700 hover:text-orange-500 transition-colors duration-200 flex items-center gap-1"
+            >
+              {item.name}
+              {item.external && <span class="text-xs">↗</span>}
+            </a>
+          ))
+        }
+      </div>
+
+      <a
+        href={socialNetworks.WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden sm:flex items-center gap-2 bg-zinc-900 text-white px-6 py-2.5 rounded-full font-heading font-medium text-sm hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-200 transition-all duration-300 active:scale-95"
+      >
+        Agenda tu consulta
+      </a>
+
+      <button
+        id="menu-btn"
+        class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.25 rounded-xl bg-white/80 backdrop-blur-sm shadow-sm border border-zinc-100"
+      >
+        <span
+          class="hamburger-line block w-5 h-[1.5px] bg-zinc-800 rounded-full transition-all duration-300"
+        ></span>
+        <span
+          class="hamburger-line block w-5 h-[1.5px] bg-zinc-800 rounded-full transition-all duration-300"
+        ></span>
+        <span
+          class="hamburger-line block w-5 h-[1.5px] bg-zinc-800 rounded-full transition-all duration-300"
+        ></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<MobileMenu navItems={navItems} />
+
+<script src="../ts/navbar.ts"></script>

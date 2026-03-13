@@ -1,0 +1,86 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Productivity } from "../../features/newfeatures/constants";
+import NewFeatureLayout from "../../features/newfeatures/layouts/NewFeatureLayout.astro";
+import image_productividad from "@images/og_productividad-equipo-sin-trabajar-mas-horas.png";
+
+
+const title = "Cómo mejorar la productividad de tu equipo sin trabajar más horas";
+const description = "Descubre estrategias reales para optimizar el rendimiento de tu equipo. Aprende a eliminar procesos manuales y usar la tecnología para trabajar mejor, no más horas.";
+const ogImage = "/og_productividad-equipo-sin-trabajar-mas-horas.png";
+---
+
+<Layout 
+  title={`${title} | Qoritum`} 
+  description={description}
+  image={ogImage}
+>
+  <NewFeatureLayout
+    title="Cómo mejorar la productividad de tu equipo sin trabajar más horas"
+    src={image_productividad}
+    alt="Cómo mejorar la productividad de tu equipo sin trabajar más horas"
+    transitionName="img-productividad-equipo-sin-trabajar-mas-horas"
+    subtitle="Cómo mejorar la productividad de tu equipo sin trabajar más horas"
+    date="Dec 3, 2025"
+  >
+    <div class="space-y-6 text-gray-600 text-base sm:text-lg leading-relaxed">
+      <p class="text-justify">
+        Si hay una frase que escuchamos constantemente en los negocios es:
+        "necesitamos ser más productivos". Pero muchas veces, esa búsqueda
+        termina en jornadas más largas, más estrés y menos motivación. La
+        realidad es que la productividad no se trata de trabajar más, sino de
+        trabajar mejor. Y hoy, gracias a la tecnología y nuevas formas de
+        gestionar, es posible lograrlo sin exigir más tiempo ni más esfuerzo a
+        tu equipo.
+      </p>
+
+      {
+        Productivity.map((section) => (
+          <>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 pt-4">
+              {section.title}
+            </h2>
+
+            {section.paragraphs.map((p, i) => (
+              <p class="text-justify">
+                {p}{" "}
+                {i === 0 &&
+                  section.title ===
+                    'El mito de "trabajar más es ser más productivo"' && (
+                    <a
+                      class="text-primary font-medium hover:underline"
+                      target="_blank"
+                      href="https://www.activtrak.com/blog/2025-state-of-the-workplace/?utm_source=qoritum.com"
+                    >
+                      activtrak.com
+                    </a>
+                  )}
+              </p>
+            ))}
+          </>
+        ))
+      }
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 pt-4">
+        Conclusión: productividad es claridad, no carga
+      </h2>
+      <p class="text-justify">
+        Mejorar la productividad no se trata de exprimir más horas, sino de
+        eliminar el desperdicio. Cuando tienes herramientas conectadas, procesos
+        claros y un equipo motivado, todo fluye. A pesar de jornadas más cortas,
+        la productividad aumentó un 2 % gracias a mejores herramientas y
+        enfoques. <a
+          class="text-primary font-medium hover:underline"
+          target="_blank"
+          href="https://www.activtrak.com/blog/2025-state-of-the-workplace/?utm_source=qoritum.com"
+          >activtrak.com</a
+        >
+      </p>
+      <p class="text-justify">
+        En Qoritum ayudamos a empresas a dar ese salto: ordenar su estructura,
+        conectar procesos y adoptar tecnología accesible. Porque la
+        productividad real no es hacer más, sino hacer lo correcto con menos
+        esfuerzo.
+      </p>
+    </div>
+  </NewFeatureLayout>
+</Layout>

@@ -1,0 +1,9 @@
+---
+// TermsSection.astro
+const { title, level = "h2" } = Astro.props;
+const Tag = level;
+---
+<Tag class="mt-8 mb-4 sm:mb-8 block text-2xl sm:text-4xl font-heading font-semibold">
+  {title}
+</Tag>
+<slot />

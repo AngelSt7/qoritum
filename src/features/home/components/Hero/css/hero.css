@@ -1,0 +1,27 @@
+.btn-fill {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #121317;
+    color: white;
+    transition: color 0.3s ease;
+    z-index: 0;
+}
+
+
+.btn-fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #2f3034;
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.btn-fill:hover::before {
+    transform: translateX(0);
+}

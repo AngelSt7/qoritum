@@ -1,0 +1,10 @@
+---
+const { justify = true } = Astro.props;
+---
+
+<p class:list={[
+  "pt-1.5 pb-4 sm:pb-8 leading-6 text-base sm:leading-7 sm:text-xl",
+  { "text-justify": justify, "text-left": !justify }
+]}>
+  <slot />
+</p>

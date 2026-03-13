@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import { ServicesSection } from "../features/home/components/Services/components";
+import { Stats } from "../features/home/components/Stats/components";
+import { SolutionProcess } from "../features/home/components/SolutionsProcess/components";
+import { ServicesCarousel } from "../features/home/components/ServicesCarrousel/components";
+import { TransformProcess } from "../features/home/components/TransformProcess/components";
+import { ContactForm } from "../features/home/components/Contact/components";
+import { Hero } from "../features/home/components/Hero/components";
+import { CallToAction } from "../features/home/components/CallToAction/components";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Qoritum | Transformación Digital"
+  description="Expertos en Angular, NestJS y soluciones IT a medida para tu negocio."
+>
+  <Hero client:idle />
+  <ServicesSection />
+  <Stats />
+  <SolutionProcess />
+  <ServicesCarousel client:load />
+
+  <TransformProcess />
+  <ContactForm client:load />
+  <CallToAction />
 </Layout>

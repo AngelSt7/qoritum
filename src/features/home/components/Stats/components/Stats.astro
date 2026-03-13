@@ -1,0 +1,41 @@
+---
+import { StatsData } from "../constants";
+---
+
+<section 
+  id="stats" 
+  class="e flex justify-center items-center bg-white px-[5vw] py-14 max-sm:flex-col max-sm:gap-8"
+  aria-label="Estadísticas de rendimiento y éxito"
+>
+  {
+    StatsData.map((s, i) => (
+      <>
+        <div
+          class="stat-item flex-1 flex flex-col items-center gap-2 px-8 opacity-0 translate-y-4
+                 max-sm:border-b max-sm:border-black/5 max-sm:pb-8 max-sm:w-full max-sm:last:border-b-0 max-sm:last:pb-0"
+          style={`--delay: ${i * 0.18}s`}
+        >
+          <span
+            class="text-[clamp(1.6rem,3vw,2.4rem)] font-bold tracking-[-0.01em] text-zinc-800 transition-transform duration-300 hover:scale-105 cursor-default"
+            data-count={s.count ? "true" : undefined}
+            data-target={s.value} 
+            aria-label={`${s.value}${s.count ? '%' : ''} ${s.label}`}
+          >
+            {s.count ? <span class="count-value" aria-hidden="true">0</span> : s.value}
+            {s.count && <span aria-hidden="true">%</span>}
+          </span>
+
+          <span class="text-[0.85rem] text-gray-400 text-center uppercase tracking-[0.12em] font-medium">
+            {s.label}
+          </span>
+        </div>
+
+        {i < StatsData.length - 1 && (
+          <div class="stat-divider w-px h-12 bg-gray-100 max-sm:hidden" aria-hidden="true" />
+        )}
+      </>
+    ))
+  }
+</section>
+
+<script src="../ts/logic.ts"></script>

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "../features/home/components/Stats/css/index.css";
+@import "../features/home/components/SolutionsProcess/css/index.css";
+@import "../features/home/components/TransformProcess/css/index.css";
+@import "../features/home/components/Hero/css/index.css";
+@import "../features/home/components/Services/css/index.css";
+
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/lexend";
+
+@theme {
+  --font-heading: "Outfit Variable", ui-sans-serif, system-ui;
+  --font-body: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui;
+  --font-alt: "Lexend Variable", sans-serif; 
+
+  --color-primary: #121317;
+  --color-accent: #ff8904;
+  
+  --brand-dark: var(--color-primary);
+  --brand-orange: var(--color-accent);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body; /* Todo el texto por defecto será Plus Jakarta Sans */
+    background-color: white;
+    color: var(--brand-dark);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+:root {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade-in 0.6s ease-out forwards;
+}

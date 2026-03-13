@@ -1,0 +1,22 @@
+---
+import ServicesContent from "./ServicesContent.astro";
+import ServicesVisual from "./ServicesVisual.astro";
+import { services } from "../../../constants";
+---
+
+<section
+  id="servicios"
+  aria-labelledby="services-heading"
+>
+  <ServicesContent services={services} />
+  <ServicesVisual services={services} />
+  
+  <div 
+    class="progress-fill" 
+    id="progress-fill" 
+    role="progressbar" 
+    aria-hidden="true" 
+  />
+</section>
+
+<script src="../ts/logic.ts" />

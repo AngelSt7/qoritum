@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { DigitalizacionPymesParagraphs } from "../../features/newfeatures/constants";
+import NewFeatureLayout from "../../features/newfeatures/layouts/NewFeatureLayout.astro";
+import ImageWrapper from "../../features/shared/components/ImageWrapper.astro";
+import image_digitalizar from "@images/og_digitalizacion-para-pymes-sin-grandes-inversiones.png";
+
+const title =
+  "La digitalización para pymes: cómo transformar tu negocio sin grandes inversiones";
+const description =
+  "Guía práctica para digitalizar tu PYME de forma inteligente. Aprende estrategias para modernizar procesos, mejorar la gestión y aumentar ventas sin presupuestos astronómicos.";
+const ogImage = "/og_digitalizacion-para-pymes-sin-grandes-inversiones.png";
+---
+
+<Layout title={`${title} | Qoritum`} description={description} image={ogImage}>
+  <NewFeatureLayout
+    title="La digitalización para pymes: cómo transformar tu negocio sin grandes
+        inversiones"
+    src={image_digitalizar}
+    alt="La digitalización para pymes: cómo transformar tu negocio sin grandes inversiones"
+    transitionName="img-digitalizacion-para-pymes-sin-grandes-inversiones"
+    subtitle="Cómo digitalizar tu negocio, sin gastar una fortuna"
+    date="Nov 26, 2025"
+  >
+    <div class="space-y-6 text-gray-600 text-base sm:text-lg leading-relaxed">
+      {
+        DigitalizacionPymesParagraphs.under.map((p) => (
+          <p class="text-justify">{p}</p>
+        ))
+      }
+
+      <ImageWrapper
+        src={image_digitalizar}
+        alt={"Digitalizar"}
+        transitionName={"img-digitalizar"}
+      />
+
+      {
+        DigitalizacionPymesParagraphs.down.map((p) => (
+          <>
+            <p class={p.styleBorder}>{p.heading}</p>
+            <p class="text-justify">{p.content}</p>
+          </>
+        ))
+      }
+    </div>
+  </NewFeatureLayout>
+</Layout>

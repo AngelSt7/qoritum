@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { Service } from '../../../constants';
+
+interface Props {
+  services: Service[];
+}
+
+const { services } = Astro.props;
+---
+
+<div class="services-visual" aria-hidden="true">
+  {services.map((s, idx) => (
+    <div
+      class={`visual-slide${idx === 0 ? ' active' : ''}`}
+      data-visual={idx}
+    >
+      <div class="mockup-frame">
+        <div class="mockup-bar" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+
+        <Image
+          src={s.image} 
+          alt={s.description} 
+          draggable="false"
+          class="mockup-img"
+          loading={idx === 0 ? "eager" : "lazy"} 
+          draggable="false"
+          width={540}
+          height={304}
+        />
+        
+        <div class="mockup-glow" style={`--accent: ${s.accent}`} />
+      </div>
+    </div>
+  ))}
+</div>

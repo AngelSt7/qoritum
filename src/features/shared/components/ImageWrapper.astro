@@ -1,0 +1,23 @@
+---
+// Importamos el componente nativo de Astro
+import { Image } from 'astro:assets';
+
+interface Props {
+    src: any; 
+    alt: string;
+    transitionName: string;
+}
+
+const { src, alt, transitionName } = Astro.props;
+---
+
+<div class="mb-12 rounded-xl overflow-hidden">
+  <Image
+    draggable="false"
+    class="w-full object-cover"
+    loading="lazy"
+    src={src} 
+    alt={alt}
+    transition:name={transitionName}
+  />
+</div>

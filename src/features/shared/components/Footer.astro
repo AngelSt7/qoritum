@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import mainLogo from "@images/main-logo.webp";
+import SocialNetworks from "../../home/components/SocialNetworks";
+---
+
+<footer class="bg-white border-t border-gray-100 px-6 py-10" id="footer">
+  <div class="max-w-6xl mx-auto">
+    <div
+      class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+    >
+      <div class="flex flex-col gap-2">
+        <a href="/" class="flex justify-between gap-2">
+          <Image
+            draggable="false"
+            src={mainLogo}
+            alt="Logo Qoritum"
+            class="h-10 w-auto"
+            priority
+          />
+        </a>
+        <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+          Diseñamos soluciones claras, medibles y sostenibles,<br />
+          con resultados en cada sprint.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <SocialNetworks client:idle />
+      </div>
+    </div>
+
+    <div
+      class="border-t border-gray-100 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3"
+    >
+      <p class="text-xs text-gray-400">
+        © {new Date().getFullYear()} QORITUM ITD — Todos los derechos reservados.
+      </p>
+      <div class="flex items-center gap-4">
+        <a
+          href="/terminos-y-condiciones"
+          class="text-xs text-gray-400 hover:text-[#f5a623] underline underline-offset-2 transition-colors"
+        >
+          Términos Y Condiciones
+        </a>
+        <a
+          href="/politicas-de-privacidad"
+          class="text-xs text-gray-400 hover:text-[#f5a623] underline underline-offset-2 transition-colors"
+        >
+          Políticas de Privacidad
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

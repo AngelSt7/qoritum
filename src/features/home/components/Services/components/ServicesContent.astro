@@ -1,0 +1,68 @@
+---
+import type { Service } from '../../../constants';
+
+interface Props {
+  services: Service[];
+}
+
+const { services } = Astro.props;
+---
+
+<div class="relative z-10 flex flex-col">
+  <h2 
+    id="services-heading" 
+    class="text-base font-semibold tracking-[0.2em] uppercase text-[#aaa] mb-10"
+  >
+    Nuestros Servicios
+  </h2>
+
+  <div
+    class="slides-wrapper relative min-h-56 mb-12"
+    role="region"
+    aria-label="Carrusel de servicios"
+    aria-live="polite"
+  >
+    {services.map((s, idx) => (
+      <div
+        id={`service-slide-${idx}`}
+        class={`service-slide${idx === 0 ? ' active' : ''}`}
+        data-index={idx}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`Servicio ${idx + 1} de ${services.length}: ${s.title}`}
+        aria-hidden={idx !== 0}
+      >
+        <span
+          class="inline-block px-[0.85rem] py-[0.3rem] rounded-full text-[0.72rem] font-bold tracking-[0.12em] uppercase mb-5
+                 text-(--accent) bg-[color-mix(in_srgb,var(--accent)_12%,transparent)]
+                 border border-[color-mix(in_srgb,var(--accent)_30%,transparent)]"
+          style={`--accent: ${s.accent}`}
+          aria-hidden="true"
+        >
+          {s.badge}
+        </span>
+
+        <h3 class="text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.2] tracking-[-0.02em] text-primary mb-5">
+          {s.title}
+        </h3>
+
+        <p class="text-[1.05rem] leading-[1.7] text-[#6b7280] max-w-105">
+          {s.description}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <div class="dots" role="tablist" aria-label="Navegación de servicios">
+    {services.map((s, idx) => (
+      <button
+        class={`dot${idx === 0 ? ' active' : ''}`}
+        data-dot={idx}
+        role="tab"
+        aria-selected={idx === 0 ? "true" : "false"}
+        aria-label={`${s.title} — servicio ${idx + 1} de ${services.length}`}
+        aria-controls={`service-slide-${idx}`}
+      />
+    ))}
+  </div>
+</div>

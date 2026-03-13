@@ -1,0 +1,57 @@
+---
+import { TransformProcessData } from "../constants";
+
+---
+
+<section class="bg-[#0d0f1a] px-[6vw]" id="proceso-transformacion">
+  <div class="grid grid-cols-2 items-start gap-20 max-w-300 mx-auto max-md:grid-cols-1 max-md:gap-0">
+
+    <div class="sticky top-24 h-fit py-32 flex flex-col gap-5 max-md:relative max-md:top-auto max-md:py-16">
+      <span class="text-[0.72rem] font-bold tracking-[0.2em] uppercase text-orange-400">
+        Metodología
+      </span>
+      <h2 class="text-[clamp(2rem,3.5vw,2.8rem)] font-extrabold text-white leading-[1.15] tracking-[-0.02em] m-0">
+        Nuestro Proceso<br />De <span class="text-orange-400">Transformación</span>
+      </h2>
+      <p class="text-[0.95rem] leading-[1.7] text-white/45 max-w-[320px] m-0">
+        Seis etapas diseñadas para generar valor real, medible y sostenible en tu negocio.
+      </p>
+
+      <div class="flex flex-col mt-8 max-md:hidden">
+        {TransformProcessData.map((_, i) => (
+          <div class="pt-prog-item flex flex-col items-start" data-prog={i}>
+            <div class="pt-prog-dot w-2.5 h-2.5 rounded-full bg-white/15 border-2 border-white/15 shrink-0" />
+            {i < TransformProcessData.length - 1 && (
+              <div class="pt-prog-line w-0.5 h-7 bg-white/10 ml-1" />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6 py-32 max-md:py-0 max-md:pb-16 overflow-x-hidden">
+      {TransformProcessData.map((s, i) => (
+        <div
+          class="pt-card relative bg-white rounded-2xl px-8 py-7 overflow-hidden
+                 before:content-[''] before:absolute before:inset-0
+                 before:pointer-events-none"
+          style={`--card-color: ${s.color}; before:background: linear-gradient(135deg, ${s.color}08 0%, transparent 60%)`}
+          data-card={i}
+        >
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-[2rem] font-extrabold leading-none tracking-[-0.02em]" style={`color: ${s.color}`}>
+              {s.number}
+            </span>
+            <span style={`color: ${s.color}`} set:html={s.icon} />
+          </div>
+          <h3 class="text-[1.1rem] font-bold text-primary mb-2 tracking-[-0.01em]">{s.title}</h3>
+          <p class="text-[0.92rem] leading-[1.7] text-zinc-500 m-0">{s.description}</p>
+          <div class="pt-card-bar" style={`background: linear-gradient(90deg, ${s.color}, ${s.color}88)`} />
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script src="../ts/logic.ts" />
