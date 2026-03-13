@@ -1,46 +1,94 @@
-# Astro Starter Kit: Basics
+# 🚀 Qoritum | Transformación Digital
 
-```sh
-npm create astro@latest -- --template basics
+Qoritum es una plataforma de consultoría IT de alto rendimiento diseñada para optimizar procesos empresariales mediante soluciones digitales a medida. Construida con un stack moderno, prioriza la velocidad, la experiencia de usuario (UX) y una arquitectura escalable.
+
+---
+
+## 🛠️ Tech Stack
+
+Este proyecto utiliza las herramientas más potentes del ecosistema web actual:
+
+| Categoría | Tecnología |
+|---|---|
+| Framework | Astro 6.0 (Arquitectura de Islas) |
+| Frontend | React & TypeScript |
+| Estilos | Tailwind CSS |
+| Animaciones | Framer Motion |
+| Iconografía | Lucide React |
+| Backend / API | Resend |
+| Despliegue | Vercel |
+
+---
+
+## ✨ Características Principales
+
+- ⚡ **Carga Ultra Rápida** — Optimización de imágenes mediante `astro:assets` y generación de sitios estáticos (SSG).
+- 📱 **Diseño Responsive** — Experiencia fluida en dispositivos móviles, tablets y desktop.
+- 🎭 **Animaciones Fluidas** — Transiciones de página con `View Transitions API` y microinteracciones con Framer Motion.
+- 📧 **Formulario de Contacto** — Integración completa con API para recepción de leads.
+- 📂 **Arquitectura Limpia** — Organización por features y uso de alias de rutas (`@images`, `@components`) para un desarrollo escalable.
+
+---
+
+## 🚀 Instalación y Desarrollo
+
+Sigue estos pasos para levantar el proyecto localmente:
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/AngelSt7/qoritum.git
+cd qoritum
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### 2. Instalar dependencias
 
-## 🚀 Project Structure
+```bash
+npm install
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+### 3. Configurar variables de entorno
 
-```text
+Crea un archivo `.env` en la raíz y añade tus credenciales:
+
+```env
+RESEND_API_KEY=re_your_api_key_here
+```
+
+### 4. Iniciar servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+Accede a `http://localhost:4321` en tu navegador.
+
+---
+
+## 🏗️ Estructura del Proyecto
+
+```plaintext
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+├── public/              # Assets estáticos (Favicon, OG Images)
+├── src/
+│   ├── assets/          # Imágenes y recursos optimizados
+│   ├── features/        # Lógica de negocio dividida por componentes (Home, Shared, etc.)
+│   ├── layouts/         # Plantillas maestras de la página
+│   ├── pages/           # Rutas del sitio (Astro routing)
+│   └── styles/          # Estilos globales y configuraciones de Tailwind
+├── astro.config.mjs     # Configuración de Astro y Adaptadores
+└── tsconfig.json        # Configuración de TypeScript y Alias
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+---
 
-## 🧞 Commands
+## 🚢 Despliegue
 
-All commands are run from the root of the project, from a terminal:
+El proyecto está configurado para desplegarse automáticamente en **Vercel** mediante el adaptador oficial de Astro. Cada push a la rama `master` dispara un nuevo build.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Para generar un build local:
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```bash
+npm run build
+npm run preview
+```
